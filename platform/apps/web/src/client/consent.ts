@@ -102,6 +102,19 @@ function listenArticleGoals(): void {
   });
 }
 
+/** В цели подбора отправляем только имя действия, без параметров расчёта или заявки. */
+export function inductionGoal(name: 'induction_model' | 'induction_quote' | 'induction_transfer' | 'induction_lead'): void {
+  const ym = (window as W).ym;
+  if (!ym) return;
+  for (const id of YM_COUNTERS) {
+    try {
+      ym(id, 'reachGoal', name);
+    } catch {
+      // Недоступный счётчик не должен мешать расчёту и заявке.
+    }
+  }
+}
+
 export function initConsent(): void {
   listenArticleGoals();
   if (inFrame()) return startAnalytics();

@@ -14,6 +14,8 @@ export type MeltAlloy = 'iron' | 'steel' | 'aluminum' | 'copper';
 export interface CalcEquipment {
   /** модель, как в каталоге: «УИ-0.15Т-160» */
   name: string;
+  /** Обложка товара или раздела смесителей. */
+  image?: string;
   /** страница товара */
   url: string;
   /** группа в выборе: подпись раздела каталога («Для стали и чугуна», «Кранового типа», «Смесители ХТС»…) */

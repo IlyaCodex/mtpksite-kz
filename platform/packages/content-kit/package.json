@@ -26,6 +26,10 @@
     "./locale": "./src/locale.ts",
     "./ui-strings": "./src/ui-strings.ts",
     "./calculators": "./src/calculators.ts",
+    "./metal": "./src/metal.ts",
+    "./induction": "./src/induction.ts",
+    "./cooling": "./src/cooling.ts",
+    "./ducts": "./src/ducts.ts",
     "./calculator-equipment": "./src/calculator-equipment.ts"
   },
   "scripts": {

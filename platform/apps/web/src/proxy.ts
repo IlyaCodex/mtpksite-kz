@@ -127,5 +127,5 @@ export async function proxy(req: NextRequest) {
 
 export const config = {
   // Статика и сервисные адреса мимо прокси (у них своих легаси-адресов нет)
-  matcher: ['/((?!_next/|img/|files/|docs/|og/|css/|js/|fonts/|brand/|data/|api/|admin(?:/|$)).*)'],
+  matcher: ['/((?!_next/|img/|files/|docs/|og/|css/|js/|fonts/|brand/|motion/|data/|api/|admin(?:/|$)).*)'],
 };

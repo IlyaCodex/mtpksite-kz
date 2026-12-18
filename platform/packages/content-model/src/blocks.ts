@@ -494,6 +494,7 @@ export const photoReportsBlock = z
 /** Модель для калькулятора: значения полей, которые подставляет её выбор (подбирает контент-сервис из характеристик). */
 const calcEquipment = z.object({
   name: z.string(),
+  image: z.string().optional(),
   url: z.string(),
   group: z.string(),
   values: z.record(z.string(), z.number()),
@@ -505,7 +506,7 @@ const calcEquipment = z.object({
 const calcExample = (label: string) => z.number().min(0).optional().describe(label);
 
 /**
- * Калькуляторы расчёта (страница /kalkulyatory/): вкладки «Плавка», «Расход дроби», «Смеси ХТС» — исходные данные
+ * Калькуляторы расчёта (страница /kalkulyatory/): вкладки «Калькулятор металла», «Плавка», «Расход дроби», «Смеси ХТС», «Индукционный нагрев» — исходные данные
  * и «Ваш расчёт». Выбор модели из каталога подставляет её паспортные значения; поля и формулы —
  * content-kit/calculators.ts. Валюта и цены примера — свои у сайта (на .kz — тенге).
  */
@@ -515,11 +516,11 @@ export const calculatorsBlock = z
     head: sectionHead.default({
       eyebrow: 'Инструменты технолога',
       title: 'Калькуляторы расчёта',
-      lead: 'Плавка, расход дроби и смеси ХТС: выберите модель из каталога или введите параметры своего оборудования.',
+      lead: 'Масса и размеры металла, плавка, расход дроби, смеси ХТС и подбор индукционного нагревателя.',
     }),
     tabs: z
-      .array(z.enum(['melt', 'shot', 'hts']).meta({ enumLabels: { melt: 'Плавка', shot: 'Расход дроби', hts: 'Смеси ХТС' } }))
-      .default(['melt', 'shot', 'hts'])
+      .array(z.enum(['metal', 'melt', 'shot', 'hts', 'induction']).meta({ enumLabels: { metal: 'Калькулятор металла', melt: 'Плавка', shot: 'Расход дроби', hts: 'Смеси ХТС', induction: 'Индукционный нагрев' } }))
+      .default(['metal', 'melt', 'shot', 'hts', 'induction'])
       .describe('Калькуляторы и порядок вкладок'),
     currency: z.string().default('₽').describe('Валюта тарифа и цен'),
     examples: z
@@ -540,7 +541,7 @@ export const calculatorsBlock = z
       .optional()
       .meta({ hidden: true }),
   })
-  .describe('Калькуляторы расчёта: плавка, расход дроби, смеси ХТС');
+  .describe('Калькуляторы расчёта: плавка, расход дроби, смеси ХТС, индукционный нагрев');
 
 export const categoryHeroBlock = z
   .object({
@@ -588,6 +589,11 @@ export const homeHeroBlock = z
       .array(z.object({ href: href(), label: inline('Подпись') }))
       .optional()
       .describe('Быстрые переходы (под кнопками)'),
+    /** этапы работы — строкой внизу обложки (с ними нет подсказки «Каталог оборудования ↓») */
+    steps: z
+      .array(z.object({ title: inline('Этап'), text: inline('Пояснение в несколько слов').optional(), href: href('Ссылка').optional() }))
+      .optional()
+      .describe('Этапы работы (строкой внизу обложки)'),
     quickCard: z
       .object({
         badge: inline('Плашка'),

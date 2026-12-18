@@ -94,6 +94,7 @@ const nextConfig: NextConfig = {
       { source: '/:path*', has: [{ type: 'header', key: 'accept', value: '.*text/html.*' }], headers: cache('no-cache, must-revalidate') },
       { source: '/css/:path*', headers: cache('public, max-age=604800') },
       // клиентские модули: имя файла содержит хеш содержимого — кеш навсегда
+      { source: '/motion/foundry-v1/:path*', headers: cache('public, max-age=2592000') },
       { source: '/assets/:path*', headers: cache('public, max-age=31536000, immutable') },
       { source: '/js/:path*', headers: cache('public, max-age=604800') },
       // карта проектов на главной: скрипт и точки подгружает блок «Скрипт» страницы — адрес без версии сборки

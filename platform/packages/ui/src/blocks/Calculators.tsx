@@ -13,6 +13,16 @@ import {
 import type { CalculatorsBlock } from '@mtpk/content-model';
 import type { RenderContext } from '../context.ts';
 import { extra, Inline } from '../primitives/Html.tsx';
+import { CalculatorBoard, CalculatorCard, CalculatorActions } from './CalculatorResult.tsx';
+import { CalculatorSketch } from './CalculatorSketch.tsx';
+import { Metal } from './Metal.tsx';
+import { Induction } from './Induction.tsx';
+
+// У этих инструментов есть собственный адрес в базе. Форму подключаем при первом выборе вкладки.
+type ToolTab = { id: 'cooling' | 'ducts'; hash: string; label: string; href: string };
+type Tab = CalculatorsBlock['tabs'][number] | ToolTab;
+const cooling: ToolTab = { id: 'cooling', hash: 'ohlazhdenie', label: 'Градирни и чиллеры', href: '/kalkulyatory/raschet-chillera/' };
+const ducts: ToolTab = { id: 'ducts', hash: 'vozduhovody', label: 'Калькулятор воздуховодов', href: '/kalkulyatory/vozduhovody/' };
 
 type Equipment = NonNullable<CalculatorsBlock['equipment']>[CalcId];
 
@@ -42,7 +52,12 @@ function Field({ id, field, currency, values }: { id: CalcId; field: CalcField; 
   const inputId = `calc-${id}-${field.key}`;
   const off = field.when && values[field.when.select] !== field.when.is;
   return (
-    <div className="calc__field" data-field={field.key} data-when={field.when ? `${field.when.select}:${field.when.is}` : undefined} hidden={off || undefined}>
+    <div
+      className="calc__field"
+      data-field={field.key}
+      data-when={field.when ? `${field.when.select}:${field.when.is}` : undefined}
+      hidden={off || undefined}
+    >
       <label className="calc__label" htmlFor={inputId}>
         {field.label}
       </label>
@@ -88,7 +103,14 @@ function Panel({ def, block, ctx, active }: { def: CalcDef; block: CalculatorsBl
   const equipment = block.equipment?.[id] ?? [];
   const peak = Math.max(...def.chart.bars.map((b) => results?.[b.key] ?? 0), 0);
   return (
-    <div className="calc__panel" id={`calc-${def.hash}`} role="tabpanel" aria-labelledby={`calc-tab-${def.hash}`} data-calc={id} hidden={!active || undefined}>
+    <div
+      className="calc__panel"
+      id={`calc-${def.hash}`}
+      role="tabpanel"
+      aria-labelledby={`calc-tab-${def.hash}`}
+      data-calc={id}
+      hidden={!active || undefined}
+    >
       <form className="calc__form" noValidate>
         <div className="calc__form-head">
           <h2 className="calc__h2">Исходные данные</h2>
@@ -120,12 +142,6 @@ function Panel({ def, block, ctx, active }: { def: CalcDef; block: CalculatorsBl
                   </optgroup>
                 ))}
               </select>
-              <small className="calc__facts" data-calc-facts="" hidden>
-                <span data-facts-text=""></span>{' '}
-                <a href="#" data-facts-link="">
-                  Карточка модели <span aria-hidden="true">→</span>
-                </a>
-              </small>
             </div>
           )}
           {def.selects.map((s) => (
@@ -175,18 +191,21 @@ function Panel({ def, block, ctx, active }: { def: CalcDef; block: CalculatorsBl
           </span>
         </div>
         <div className="calc__out" aria-live="polite">
-          <p className="calc__main-label">{def.main.label}</p>
-          <p className="calc__main">
-            <Value out={def.main} results={results} currency={currency} />
-          </p>
-          <p className="calc__note">
-            {def.note.map((n, i) => (
-              <span key={n.key}>
-                {i > 0 && (n.sep ?? ' · ')}
-                {n.label} <Value out={n} results={results} currency={currency} />
-              </span>
-            ))}
-          </p>
+          <CalculatorBoard sketch={<CalculatorSketch id={id} />}>
+            <p className="calc__main-label">{def.main.label}</p>
+            <p className="calc__main">
+              <Value out={def.main} results={results} currency={currency} />
+            </p>
+            <p className="calc__note">
+              {def.note.map((n, i) => (
+                <span key={n.key}>
+                  {i > 0 && (n.sep ?? ' · ')}
+                  {n.label} <Value out={n} results={results} currency={currency} />
+                </span>
+              ))}
+            </p>
+          </CalculatorBoard>
+          <CalculatorCard />
           <dl className="calc__metrics">
             {def.metrics.map((m) => (
               <div key={m.key} className="calc__metric">
@@ -215,14 +234,7 @@ function Panel({ def, block, ctx, active }: { def: CalcDef; block: CalculatorsBl
         <p className="calc__invalid" data-calc-invalid="" hidden>
           Проверьте поля, отмеченные красным: расчёт появится, когда все значения будут в допустимых пределах.
         </p>
-        <div className="calc__actions">
-          <button type="button" className="btn btn--primary" data-calc-save="">
-            Сохранить расчёт
-          </button>
-          <button type="button" className="btn btn--secondary" data-calc-print="">
-            Печать / PDF
-          </button>
-        </div>
+        <CalculatorActions />
         <a className="calc__contact" href={ctx.hasLeadgenBlock ? '#leadgen' : '/kontakty/'} data-calc-contact="">
           Обсудить расчёт с инженером <span aria-hidden="true">→</span>
         </a>
@@ -235,53 +247,121 @@ function Panel({ def, block, ctx, active }: { def: CalcDef; block: CalculatorsBl
 }
 
 /**
- * Калькуляторы расчёта: вкладки (плавка, расход дроби, смеси ХТС), в каждой — исходные данные с выбором модели из
+ * Калькуляторы расчёта: вкладки с исходными данными и выбором модели из
  * каталога и «Ваш расчёт». Сервер выводит пример с готовым результатом; пересчёт, выбор модели, вкладки по адресу
- * #plavka / #drob / #hts, сохранение и печать — client/calculators.ts. Подписи и формулы — content-kit/calculators.ts.
+ * #plavka / #drob / #hts / #induction, сохранение и печать — client/calculators.ts. Подписи и формулы — content-kit/calculators.ts.
  */
 export function Calculators({ block, ctx }: { block: CalculatorsBlock; ctx: RenderContext }) {
-  const tabs = block.tabs.length ? block.tabs : (['melt', 'shot', 'hts'] as CalcId[]);
+  const tabs: Tab[] = block.tabs.length ? [...new Set(block.tabs)] : ['metal', 'melt', 'shot', 'hts', 'induction'];
+  const standalone = tabs.length === 1 && tabs[0] === 'metal';
+  const metal = tabs.indexOf('metal');
+  if (!standalone && metal !== -1) {
+    tabs.splice(metal + 1, 0, cooling);
+    tabs.push(ducts);
+  }
   const props = extra(block.attrs, 'section');
   return (
-    <section id={block.attrs?.id ?? 'kalkulyatory'} data-calculators="" data-currency={block.currency} {...props} className={['calc', props.className].filter(Boolean).join(' ')}>
+    <section
+      id={block.attrs?.id ?? 'kalkulyatory'}
+      data-calculators=""
+      data-currency={block.currency}
+      {...props}
+      className={['calc', props.className].filter(Boolean).join(' ')}
+    >
       <div className="calc__inner">
         <nav className="breadcrumb" aria-label="Хлебные крошки">
-          <a href="/">Главная</a> <span className="breadcrumb__sep">/</span> <Inline as="span" className="breadcrumb__current" html={block.head.title.replace(/<[^>]+>/g, '')} />
+          <a href="/">Главная</a> <span className="breadcrumb__sep">/</span>{' '}
+          {standalone && (
+            <>
+              <a href="/kalkulyatory/">Калькуляторы</a>
+              <span className="breadcrumb__sep">/</span>
+            </>
+          )}
+          <Inline as="span" className="breadcrumb__current" html={block.head.title.replace(/<[^>]+>/g, '')} />
         </nav>
         <div className="calc__head">
           {block.head.eyebrow && <Inline as="span" className="calc__eyebrow" html={block.head.eyebrow} />}
           <Inline as="h1" className="calc__title" html={block.head.title} />
           {block.head.lead && <Inline as="p" className="calc__lead" html={block.head.lead} />}
         </div>
-        <div className="calc__tabs" role="tablist" aria-label="Калькуляторы">
-          {tabs.map((id, i) => {
-            const def = CALCULATORS[id];
-            return (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                className={`calc__tab${i === 0 ? ' is-active' : ''}`}
-                id={`calc-tab-${def.hash}`}
-                aria-controls={`calc-${def.hash}`}
-                aria-selected={i === 0}
-                tabIndex={i === 0 ? 0 : -1}
-                data-tab={def.hash}
-              >
-                {def.tab}
-              </button>
-            );
-          })}
-        </div>
-        {tabs.map((id, i) => (
-          <Panel key={id} def={CALCULATORS[id]} block={block} ctx={ctx} active={i === 0} />
-        ))}
+        {!standalone && (
+          <div className="calc__nav">
+            <div className="calc__tabs" role="tablist" aria-label="Калькуляторы">
+              {tabs.map((tab, i) => {
+                if (typeof tab === 'object') {
+                  const { id, hash, label, href } = tab;
+                  return (
+                    <a
+                      key={id}
+                      role="tab"
+                      className="calc__tab"
+                      href={href}
+                      id={`calc-tab-${hash}`}
+                      aria-controls={`calc-${hash}`}
+                      aria-selected={false}
+                      tabIndex={-1}
+                      data-tab={hash}
+                      data-tool={id}
+                    >
+                      {label}
+                    </a>
+                  );
+                }
+                const id = tab;
+                const def =
+                  id === 'metal'
+                    ? { hash: 'metalla', tab: 'Калькулятор металла' }
+                    : id === 'induction'
+                      ? { hash: 'induction', tab: 'Индукционный нагрев' }
+                      : CALCULATORS[id];
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    role="tab"
+                    className={`calc__tab${i === 0 ? ' is-active' : ''}`}
+                    id={`calc-tab-${def.hash}`}
+                    aria-controls={`calc-${def.hash}`}
+                    aria-selected={i === 0}
+                    tabIndex={i === 0 ? 0 : -1}
+                    data-tab={def.hash}
+                  >
+                    {def.tab}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+        {tabs.map((tab, i) =>
+          typeof tab === 'object' ? (
+            <div
+              key={tab.hash}
+              className="calc__tool"
+              role="tabpanel"
+              aria-labelledby={`calc-tab-${tab.hash}`}
+              id={`calc-${tab.hash}`}
+              data-tool-panel={tab.hash}
+              hidden
+            />
+          ) : tab === 'metal' ? (
+            <Metal key={tab} active={i === 0} standalone={standalone} />
+          ) : tab === 'induction' ? (
+            <Induction key={tab} active={i === 0} />
+          ) : (
+            <Panel key={tab} def={CALCULATORS[tab]} block={block} ctx={ctx} active={i === 0} />
+          ),
+        )}
       </div>
-      <script
-        type="application/json"
-        className="calc__data"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify({ equipment: block.equipment ?? {}, examples: block.examples }).replace(/</g, '\\u003c') }}
-      />
+      {!standalone && (
+        <script
+          type="application/json"
+          className="calc__data"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({ equipment: block.equipment ?? {}, examples: block.examples }).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
     </section>
   );
 }

@@ -1,5 +1,5 @@
 import type { ActiveHoliday, HomeHeroBlock } from '@mtpk/content-model';
-import { FormSlot } from '../forms/FormSlot.tsx';
+import { FoundryFilm, FoundryHall, FoundryStory } from './FoundryFilm.tsx';
 import { Inline } from '../primitives/Html.tsx';
 import { ActionLink } from '../primitives/common.tsx';
 import { responsive } from '../primitives/images.ts';
@@ -27,8 +27,38 @@ function QuickLinks({ links }: { links: HomeHeroBlock['links'] }) {
   );
 }
 
-/** Ссылка-подсказка внизу обложки: к каталогу. */
-function ScrollHint() {
+/** Этапы работы — строкой внизу обложки: номер, этап и пояснение в несколько слов. */
+function Steps({ steps }: { steps: HomeHeroBlock['steps'] }) {
+  if (!steps?.length) return null;
+  return (
+    <ol className="hero__steps" aria-label="Как мы работаем">
+      {steps.map((s, i) => {
+        const body = (
+          <>
+            <span className="hero__step-num">{String(i + 1).padStart(2, '0')}</span>
+            <Inline className="hero__step-title" html={s.title} />
+            {s.text && <Inline className="hero__step-text" html={s.text} />}
+          </>
+        );
+        return (
+          <li key={i} className="hero__step">
+            {s.href ? (
+              <a className="hero__step-link" href={s.href}>
+                {body}
+              </a>
+            ) : (
+              <div className="hero__step-link">{body}</div>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
+/** Ссылка-подсказка внизу обложки: к каталогу. С этапами работы её нет — каталог виден сразу под обложкой. */
+function ScrollHint({ block }: { block: HomeHeroBlock }) {
+  if (block.steps?.length) return null;
   return (
     <a href="#catalog" className="hero__scroll" title={'Перейти к каталогу оборудования'}>
       <span>Каталог оборудования</span>
@@ -80,30 +110,30 @@ function HolidayHero({ block, holiday }: { block: HomeHeroBlock; holiday: Active
             <QuickLinks links={block.links} />
           </div>
         </div>
+        <Steps steps={block.steps} />
       </div>
-      <ScrollHint />
+      <ScrollHint block={block} />
     </section>
   );
 }
 
-/**
- * Обложка главной: фото (стили .hero__image), заголовок, кнопки и карточка
- * «Экспресс-заявка». Разметка — как у прежней HTML-секции, классы те же.
- * В дни праздника (ctx.holiday) — праздничный вид.
- */
+/** Содержимое обложки по-прежнему приходит из CMS. Праздничный баннер имеет приоритет. */
 export function HomeHero({ block, holiday }: { block: HomeHeroBlock; holiday?: ActiveHoliday | null }) {
   if (holiday) return <HolidayHero block={block} holiday={holiday} />;
-  const card = block.quickCard;
+  // Длинное описание из CMS продолжается под панорамой. Разметку внутри
+  // абзаца и сокращения не рвём по точке.
+  const lead = block.subtitle.length > 210 && !block.subtitle.includes('<')
+    ? block.subtitle.match(/^(.{70,190}?[.!?])\s+([А-ЯЁA-Z][\s\S]+)$/u)
+    : null;
   return (
-    <section className="hero hero--home">
-      <div className="hero__image" role="img" aria-label={block.imageLabel} />
-      <div className="hero__overlay" />
-      <div className="container hero__content">
-        <div className="hero__grid">
-          <div className="hero__left">
+    <section className="hero hero--home hero--motion">
+      <div className="hero-hall">
+        <FoundryHall />
+        <div className="container motion-hero motion-hero__stage">
+          <div className="motion-hero__copy">
             <Inline className="hero__eyebrow" html={block.eyebrow} />
             <Inline as="h1" className="hero__title" html={block.title} />
-            <Inline as="p" className="hero__subtitle" html={block.subtitle} />
+            <Inline as="p" className="hero__subtitle" html={lead?.[1] ?? block.subtitle} />
             {block.actions.length > 0 && (
               <div className="hero__actions">
                 {block.actions.map((a, i) => (
@@ -113,19 +143,15 @@ export function HomeHero({ block, holiday }: { block: HomeHeroBlock; holiday?: A
             )}
             <QuickLinks links={block.links} />
           </div>
-          {card && (
-            <div className="hero__right">
-              <div className="hero-quick-card">
-                <Inline as="div" className="hero-quick-card__badge" html={card.badge} />
-                <Inline as="h2" className="hero-quick-card__title" html={card.title} />
-                <Inline as="p" className="hero-quick-card__subtitle" html={card.subtitle} />
-                <FormSlot attrs={{ type: 'express', name: card.formName }} />
-              </div>
-            </div>
-          )}
+          <FoundryFilm />
         </div>
       </div>
-      <ScrollHint />
+      <div className="container motion-hero">
+        <Steps steps={block.steps} />
+        {lead && <Inline as="p" className="motion-hero__detail" html={lead[2]!} />}
+      </div>
+      <ScrollHint block={block} />
+      <FoundryStory />
     </section>
   );
 }

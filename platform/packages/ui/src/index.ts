@@ -35,3 +35,4 @@ export { isMadeInRussia, productSlug } from './catalog/rules.ts';
 export * from './forms/index.ts';
 export { RawElement, Inline } from './primitives/Html.tsx';
 export { ActionLink, Breadcrumbs, SectionHead } from './primitives/common.tsx';
+export { FOUNDRY_COVER } from './blocks/FoundryFilm.tsx';

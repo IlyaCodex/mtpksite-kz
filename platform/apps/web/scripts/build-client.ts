@@ -85,9 +85,10 @@ const CSS_BUNDLES: Record<string, string[]> = {
     'src/styles/search.css',
     'src/styles/theme-dark.css',
   ],
+  'foundry-film': ['src/styles/foundry-film.css', 'src/styles/foundry-story.css'],
 };
 /** Правила самой тёмной темы — как есть: цвета в них уже тёмные, переменные --dk-… им не нужны. */
-const AS_IS = new Set(['src/styles/theme-dark.css']);
+const AS_IS = new Set(['src/styles/theme-dark.css', 'src/styles/foundry-film.css', 'src/styles/foundry-story.css']);
 /** Шаблонные стили страниц (на них ссылаются страницы: page.cssTemplates). */
 const TPL_DIR = 'public/css/tpl';
 

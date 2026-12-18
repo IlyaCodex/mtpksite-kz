@@ -293,7 +293,21 @@ export class ContentStore {
       const { ids: hidden } = await this.hidden();
       const pages = rows.filter((r) => !hidden.has(r.id)).map((r) => ({ path: r.path, html: seoHtml(withCatalog(r, catalog)) }));
       const { sections } = index as { sections: Parameters<typeof buildCalculatorEquipment>[0]['sections'] };
-      return buildCalculatorEquipment({ sections, pages });
+      const equipment = buildCalculatorEquipment({ sections, pages });
+      // Для ХТС одна страница с фотографией серии содержит несколько строк моделей.
+      const images = new Map([...catalog.subcategories, ...catalog.products].map((p) => [p.path, p.cover]));
+      for (const section of Object.values(sections)) {
+        for (const item of section.items) {
+          if ('image' in item && typeof item.image === 'string' && item.image) images.set(item.url, item.image);
+        }
+      }
+      for (const models of Object.values(equipment)) {
+        for (const model of models) {
+          const image = images.get(model.url);
+          if (image) model.image = image;
+        }
+      }
+      return equipment;
     });
   }
 

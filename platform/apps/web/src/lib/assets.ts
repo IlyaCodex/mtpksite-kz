@@ -15,6 +15,7 @@ export type ClientModule =
   | 'holiday-fx'
   | 'core.css'
   | 'core-end.css'
+  | 'foundry-film.css'
   | 'free-map'
   | 'photo-reports'
   | 'calculators';

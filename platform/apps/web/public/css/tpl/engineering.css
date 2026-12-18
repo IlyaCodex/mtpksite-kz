@@ -1,0 +1,63 @@
+/* Общие элементы страниц расчёта. Автономная копия Практикума использует те же правила. */
+.eng-tool{--ink:var(--text-primary,#192c35);--sub:var(--text-secondary,#536672);--soft:var(--sub);--blue:var(--text-brand,#1f5e78);--edge:var(--border-default,#dfe6ea);--border:var(--edge);--line:var(--edge);--paper:var(--surface-page,#fff);--page:var(--surface-subtle,#f7f9fa);--shadow-card:0 2px 4px #112f4205,0 8px 26px #112f4206;color:var(--ink);background:var(--page);min-width:0}
+.eng-tool>.tool-inner{width:min(calc(100% - 80px),var(--container-wide,1440px));padding:20px 0 64px;margin:0 auto}
+.eng-tool [id]{scroll-margin-top:calc(var(--site-header-h,116px) + 16px)}
+.eng-tool .tool-inner>.path,.eng-tool .tool-inner>.crumbs{margin:0 0 20px;min-height:28px}
+.eng-tool .tool-inner .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:14px;line-height:1.55;color:var(--sub)}
+.eng-tool .tool-inner .crumbs a{color:inherit;text-decoration:none}
+.eng-tool .tool-inner .crumbs a:hover{color:var(--blue);text-decoration:underline}
+.eng-tool .tool-inner .crumbs [aria-current=page]{color:inherit;background:transparent}
+.eng-tool .crumbs i{font-style:normal;opacity:.5}
+.eng-tool .tool-inner h1{font-family:var(--font-display,var(--font-body,Inter)),Arial,sans-serif;font-weight:700;font-size:clamp(30px,2.85vw,42px);line-height:1.14;letter-spacing:-.032em;color:var(--ink);text-wrap:balance}
+.eng-tool .tool-inner>.intro{padding:0;margin:0 0 22px}
+.eng-tool .tool-inner>.intro p,.eng-tool .tool-inner>.lead{font-size:16px;line-height:1.5;margin:8px 0 0;color:var(--sub)}
+.eng-tool :is(button,input,summary,select){letter-spacing:normal}
+.eng-tool :is(button,summary,a,select,input[type=radio],input[type=checkbox]){cursor:pointer}
+.eng-tool button:disabled{cursor:default}
+.eng-tool :is(button,summary,a):focus-visible{outline:3px solid #289fc8;outline-offset:3px}
+.eng-tool :is(.paper,.panel),.eng-tool.cool-tool #spec{background:var(--paper);border:1px solid var(--edge);box-shadow:var(--shadow-card);border-radius:18px}
+.eng-tool.wire-tool .modebar{margin-bottom:16px}
+.eng-tool.wire-tool #save{background:#318332;border-color:#318332;color:white}
+.eng-tool.wire-tool #save:hover{background:#276b29}
+.eng-tool.duct-tool #intro{margin-top:24px}
+.eng-tool.duct-tool #intro .choices button{border-radius:14px;box-shadow:var(--shadow-card);transition:background .16s,border-color .16s}
+.eng-tool.duct-tool #intro .choices button{min-height:76px;font-weight:600;gap:12px;padding:12px 14px}
+.eng-tool.duct-tool #intro .choices button span{width:42px;height:42px;border-radius:12px;color:var(--blue)}
+.eng-tool.duct-tool #intro .choices [aria-pressed=true]{color:white;background:linear-gradient(115deg,#154a63,#206e86);border-color:#1d607a}
+.eng-tool.duct-tool #intro .choices [aria-pressed=true] span{color:white;background:#ffffff20}
+.eng-tool.duct-tool #intro .choices svg{width:26px;height:26px}
+.eng-tool.duct-tool #intro .entry,.eng-tool.wire-tool :is(.seg,.modes){border-radius:11px}
+.eng-tool.duct-tool .simpleGrid{box-shadow:var(--shadow-card)}
+.eng-tool.duct-tool #intro #simpleShape button[aria-pressed=true],.eng-tool.wire-tool .seg input:checked+span{background:#185975;color:white}
+.eng-tool.cool-tool #spec{overflow-wrap:anywhere}
+.eng-tool .tool-inner .crumbs a{font-weight:400}
+.eng-tool .tool-inner>:is(.also,.notes){max-width:980px}
+@media(min-width:1200px){.eng-tool.duct-tool #intro .choices button{font-size:16px;padding:14px 18px}.eng-tool.wire-tool .desk{gap:22px}}
+@media(max-width:1100px){.eng-tool>.tool-inner{width:calc(100% - 44px)}.eng-tool.duct-tool #intro .choices button{font-size:14px;gap:8px;padding:10px}.eng-tool.duct-tool #intro .choices button span{width:34px;height:34px}}
+@media(max-width:680px){
+.eng-tool>.tool-inner{width:calc(100% - 32px);padding:12px 0 54px}
+.eng-tool .tool-inner>.path,.eng-tool .tool-inner>.crumbs{margin-bottom:12px}
+.eng-tool .tool-inner .crumbs{font-size:12px;gap:2px 6px}
+.eng-tool .tool-inner h1{font-size:clamp(26px,7vw,32px)}
+.eng-tool .tool-inner>.intro p,.eng-tool .tool-inner>.lead{font-size:14px}
+.eng-tool.duct-tool #intro{margin-top:18px}
+.eng-tool.duct-tool #intro .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.eng-tool.duct-tool #intro .choices button{flex-direction:column;align-items:flex-start;justify-content:start;padding:10px 12px;border-radius:12px;gap:6px;line-height:1.26}
+.eng-tool.duct-tool #intro .choices button span{width:32px;height:32px;border-radius:9px}
+.eng-tool.duct-tool #intro .choices svg{width:22px;height:22px}
+.eng-tool :is(.paper,.panel),.eng-tool.cool-tool #spec{border-radius:14px}
+}
+@media print{
+body:has(.eng-tool) :is(header,footer,.site-snow,.v5-header,.header-shell,.cookie-consent,.leadgen,[data-cookie-banner],.cookie-banner,.fab){display:none!important}
+body:has(.eng-tool),.eng-tool{padding:0!important;margin:0!important;background:white!important;color:black!important}
+}
+
+/* Внутри вкладки у инструментов общие навигация, заголовок и ширина. */
+.calc__tool .eng-tool{background:transparent}
+.calc__tool .eng-tool>.wrap.tool-inner{width:100%;max-width:none;padding:0}
+.calc__tool .calc__tool-title,.calc__tool .duct-tool .lead,.calc__tool .duct-tool.simple .path,.calc__tool .cool-tool .path,.calc__tool .cool-tool .also{display:none}
+.calc__tool .eng-tool.duct-tool #intro{margin-top:0}
+.calc__tool .eng-tool:is(.wire-tool,.cool-tool) .intro{display:none}
+.calc__tool .eng-tool.duct-tool:not(.simple) .path{justify-content:flex-end;float:right;position:relative;z-index:5;margin:0 0 6px 10px}
+.calc__tool .duct-tool #engineNav{margin-top:0}
+@media print{.calc__tool .eng-tool>.tool-inner{display:none!important}}

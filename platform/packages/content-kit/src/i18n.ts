@@ -11,7 +11,7 @@ type TextNode = DefaultTreeAdapterMap['textNode'];
 
 
 /** Переводимые атрибуты: подписи, подсказки и то, что скрипты показывают посетителю. */
-const TEXT_ATTRS = new Set(['alt', 'title', 'placeholder', 'aria-label', 'label', 'data-caption', 'data-alt', 'data-part']);
+const TEXT_ATTRS = new Set(['alt', 'title', 'placeholder', 'aria-label', 'label', 'data-caption', 'data-alt', 'data-part', 'data-stage-title', 'data-detail', 'aria-description']);
 /** Адреса страниц в атрибутах. */
 const LINK_ATTRS: Record<string, Set<string>> = {
   a: new Set(['href', 'data-href']),
@@ -29,6 +29,7 @@ const SKIP = new Set(['script', 'style', 'noscript', 'svg']);
  */
 const DATA_FIELDS: Record<string, Set<string>> = {
   '.photo-reports__data': new Set(['kind', 'date', 'place', 'title', 'text', 'alt']),
+  '.calc__data': new Set(['group', 'name']),
   '#pr-data': new Set(['title', 'region', 'categories', 'works', 'name']),
 };
 

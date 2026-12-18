@@ -10,6 +10,7 @@ import { initCompare } from './compare';
 import { initConsent } from './consent';
 import { ready } from './dom';
 import { initForms } from './forms';
+import { watchIntro } from './foundry-intro';
 import { initHeader } from './header';
 import { initI18n } from './i18n';
 import { initPage } from './page';
@@ -27,6 +28,19 @@ ready(() => {
   initConsent();
   initToTop();
   initTheme();
+  // Панорама и фильм только на обложке главной.
+  const film = document.querySelector<HTMLElement>('[data-foundry-film]');
+  if (film) {
+    const intro = watchIntro(film);
+    void import('./foundry-story').then((m) => m.initStory(film, intro)).catch((error) => {
+      intro.stop();
+      throw error;
+    });
+  }
+  const ducts = document.querySelector<HTMLElement>('.duct-tool');
+  if (ducts && !ducts.closest('[data-tool-panel]')) void import('./ducts').then((m) => m.initDucts(ducts));
+  const cooling = document.querySelector<HTMLElement>('.cool-tool');
+  if (cooling && !cooling.closest('[data-tool-panel]')) void import('./cooling').then((m) => m.initCooling(cooling));
   // вошли в админку — панель администратора (модуль грузится только им)
   if (/(?:^|;\s*)mtpk_bar=1/.test(document.cookie)) void import('./admin-bar').then((m) => m.mountAdminBar());
   // справочник режимов термообработки (Практикум): поиск, фильтр, пример расчёта — модуль только этой статьи

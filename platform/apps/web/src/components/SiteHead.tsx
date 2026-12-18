@@ -61,6 +61,7 @@ export function SiteHead({ page, home = false, modules = [] }: { page: HeadPage;
   const ogDescription = page.description ?? DEFAULT_DESCRIPTION;
   const image = page.ogImage ?? `${SITE}${DEFAULT_OG_IMAGE}`;
   const coreEnd = clientModuleUrl('core-end.css');
+  const film = home && clientModuleUrl('foundry-film.css');
   return (
     <>
       {/* тёмная тема — до стилей, чтобы страница не мигнула светлой (lib/theme.ts) */}
@@ -117,6 +118,7 @@ export function SiteHead({ page, home = false, modules = [] }: { page: HeadPage;
         <link key={href} rel="stylesheet" href={href} />
       ))}
       {coreEnd && <link rel="stylesheet" href={coreEnd} />}
+      {film && <link rel="stylesheet" href={film} />}
     </>
   );
 }
