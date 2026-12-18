@@ -1,7 +1,8 @@
+import { calculationNumber } from './calculator-format';
 import {
   catalogPoints,
-  fmt,
-  frequencyText,
+  fmt as formatValue,
+  frequencyText as formatFrequency,
   needed,
   prop,
   solve,
@@ -12,6 +13,8 @@ import {
   type DepthResult,
 } from '@mtpk/content-kit/induction';
 
+export const fmt = (n: number, digits?: number) => calculationNumber(formatValue(n, digits));
+export const frequencyText = (f: number) => calculationNumber(formatFrequency(f));
 export const freqUnit = (f: number) => frequencyText(f) + ' кГц';
 export const fmtD = (value: number) => fmt(value, value < 0.01 ? 7 : value < 0.1 ? 4 : value < 1 ? 3 : 2);
 export const mmText = (value: number) => fmtD(value) + ' мм';

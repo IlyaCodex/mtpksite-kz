@@ -87,7 +87,8 @@ export function arrangeCooling(host: HTMLElement) {
   const suffix = document.createElement('span');
   suffix.textContent = ' модели';
   const linkLabel = document.createElement('span');
-  linkLabel.append('Карточка', suffix);
+  if (document.documentElement.lang === 'ru') linkLabel.append('Карточка', suffix);
+  else linkLabel.textContent = 'Карточка модели';
   get('#cardPrompt').replaceChildren(linkLabel, coolingIcon('link'));
   get('#pickModel').parentElement!.replaceWith(get('#pickModel'));
   const temperatures = div('temperatures');

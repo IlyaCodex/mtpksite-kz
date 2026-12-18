@@ -1,3 +1,4 @@
+import { calculationNumber } from './calculator-format';
 import { localized } from './i18n';
 import { arrangeCooling } from './cooling-view';
 import { toolNavigation } from './tool-navigation';
@@ -14,7 +15,8 @@ type Control = HTMLInputElement & {
 };
 export function initCooling(host: HTMLElement) {
   const navigation = toolNavigation(host);
-  const { fmt, show } = balance;
+  const fmt = (n: number, digits?: number) => calculationNumber(balance.fmt(n, digits));
+  const show = (n: number, unit: string, digits?: number) => fmt(n, digits) + '\u00a0' + unit;
   const engines: Record<string, ReturnType<typeof selector>> = { tower: selector('tower'), chiller: selector('chiller') };
   let showModel: ((system: Equipment) => void) | undefined;
   const photos = '/img/kalkulyatory/cooling-3/';

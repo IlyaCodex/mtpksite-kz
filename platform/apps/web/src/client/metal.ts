@@ -1,3 +1,4 @@
+import { calculationNumber } from './calculator-format';
 import * as E from '@mtpk/content-kit/metal';
 import type { Dimensions, MetalData, MetalGrade, ElementRange, Profile, Process, Sortament } from '@mtpk/content-kit/metal';
 
@@ -53,10 +54,10 @@ export async function initMetal(host: HTMLElement) {
     String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
   const fmt = (x: number | null | undefined, n = 3) =>
     x != null && Number.isFinite(x)
-      ? x.toLocaleString(
+      ? calculationNumber(x.toLocaleString(
           'ru-RU',
           x !== 0 && Math.abs(x) < 10 ** -n ? { maximumSignificantDigits: 4, useGrouping: false } : { maximumFractionDigits: n },
-        )
+        ))
       : '—';
   const values: Record<string, number> = {
     steel: 7850,
@@ -621,7 +622,7 @@ export async function initMetal(host: HTMLElement) {
     const quote = (s: unknown) => {
       let value =
         typeof s === 'number' && Number.isFinite(s)
-          ? Number(s.toPrecision(12)).toString().replace('.', ',')
+          ? calculationNumber(Number(s.toPrecision(12)).toString().replace('.', ','))
           : String(s ?? '').replace(/^[=+@-]/, "'$&");
       return '"' + value.replace(/"/g, '""') + '"';
     };

@@ -1,7 +1,7 @@
+import { calculationNumber } from './calculator-format';
 import { localized } from './i18n';
 import {
   mats,
-  frequencyText,
   catalogPoints,
   validDepthPair,
   canInvertDepth,
@@ -9,7 +9,6 @@ import {
   shapes,
   init,
   machines,
-  fmt,
   number,
   dims,
   prop,
@@ -29,7 +28,7 @@ import {
 } from '@mtpk/content-kit/induction';
 import { $, $$ } from './dom';
 import { saveCalculation, showCard, transferCalculation } from './calculator-card';
-import { depthNote, freqUnit, fmtD, mmText, guideFor, refFor, timerNote } from './induction-guide';
+import { depthNote, fmt, frequencyText, freqUnit, fmtD, mmText, guideFor, refFor, timerNote } from './induction-guide';
 import { inductionGoal } from './consent';
 
 /** Четвёртая вкладка T18. Переключение вкладок и адрес страницы обслуживает calculators.ts. */
@@ -104,6 +103,9 @@ export function initInduction(host: HTMLElement) {
     delta: ['Глубина проникновения тока', 'мм'],
   };
   function fieldText(value: unknown, key: string) {
+    return calculationNumber(fieldValue(value, key));
+  }
+  function fieldValue(value: unknown, key: string) {
     if (typeof value !== 'number')
       return String(value ?? '')
         .replace('.', ',')
@@ -803,8 +805,8 @@ export function initInduction(host: HTMLElement) {
       s.low = s.prevLow ?? 45;
       s.high = s.prevHigh ?? 60;
       s.calibrated = false;
-      field('low').value = String(s.low).replace('.', ',');
-      field('high').value = String(s.high).replace('.', ',');
+      field('low').value = calculationNumber(String(s.low).replace('.', ','));
+      field('high').value = calculationNumber(String(s.high).replace('.', ','));
       el('trialstatus').textContent = 'Параметры изменились. Для нового режима долю нужно подтвердить заново.';
     }
     if (['low', 'high'].includes(k)) s.calibrated = false;
@@ -1046,7 +1048,7 @@ export function initInduction(host: HTMLElement) {
       }
       s.calibrated = true;
       s.low = s.high = t.transfer;
-      field('low').value = field('high').value = String(t.transfer).replace('.', ',');
+      field('low').value = field('high').value = calculationNumber(String(t.transfer).replace('.', ','));
       touch();
       invalidate();
       update();

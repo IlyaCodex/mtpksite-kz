@@ -110,6 +110,8 @@ for (const name of sourceFiles) {
 
 /** Литерал — обычный текст или кусок разметки: в словарь идут его тексты и подписи (alt, title, aria-label…). */
 const strings = new Set<string>(EXTRA);
+// После форматирования числа разделитель в шаблонах зависит от языка страницы.
+for (const text of EXTRA) if (text.includes('{n},{n}')) strings.add(text.replaceAll('{n},{n}', '{n}.{n}'));
 for (const literal of literals) {
   // кусок разметки из склейки ('…">Текст') — начало до первого закрытого тега отрезает сам разбор
   const clean = literal.replace(/^[^<]*?["']\s*>/, '');

@@ -1,3 +1,4 @@
+import { calculationNumber } from './calculator-format';
 /** Конструктор, трёхмерная схема и формы пакета «Воздуховоды». */
 import { Engine, lineLabel, profileName, directions, NET_MAX, NET_ENDS, NET_DEPTH, routeValidate, netBuild, netSolve } from '@mtpk/content-kit/ducts';
 import { toolNavigation } from './tool-navigation';
@@ -396,7 +397,7 @@ export function initDucts(host: HTMLElement) {
     put = (s: any, t: any) => {
       $(s).innerHTML = t;
     },
-    fmt = (x: any, n = 2) => (typeof x === 'number' ? x.toLocaleString('ru-RU', { maximumFractionDigits: n }) : x),
+    fmt = (x: any, n = 2) => (typeof x === 'number' ? calculationNumber(x.toLocaleString('ru-RU', { maximumFractionDigits: n })) : x),
     esc = (x: any) => String(x ?? '').replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]!),
     key = host.dataset.key!;
   let val: Fields = {},
@@ -6119,7 +6120,7 @@ export function initDucts(host: HTMLElement) {
       }
       return x;
     }
-    const shortValue = (x: number, n = 2) => (x !== 0 && Math.abs(x) < 10 ** -n ? x.toExponential(2).replace('.', ',') : fmt(x, n));
+    const shortValue = (x: number, n = 2) => (x !== 0 && Math.abs(x) < 10 ** -n ? calculationNumber(x.toExponential(2).replace('.', ',')) : fmt(x, n));
     function section(r: any, a: any, b: any) {
       const s = 72 / Math.max(a, b),
         w = a * s,
@@ -6465,7 +6466,7 @@ export function initDucts(host: HTMLElement) {
     id('airPick').onclick = () => {
       rooms();
       if (!freshChoice) return;
-      const decimal = freshChoice.q.toLocaleString('ru-RU', { useGrouping: false, maximumFractionDigits: 15 });
+      const decimal = calculationNumber(freshChoice.q.toLocaleString('ru-RU', { useGrouping: false, maximumFractionDigits: 15 }));
       if (!previousFlow || id('simpleQ').value !== previousFlow.applied) {
         previousFlow = { q: id('simpleQ').value, size, rect, selected, speed: id('simpleV').value, diam: id('simpleD').value };
       }
@@ -6841,7 +6842,7 @@ export function initDucts(host: HTMLElement) {
     const x = m.number,
       u = m.unit;
     let s = fmt(x, m.digits);
-    if (typeof x === 'number' && x && Number(s.replace(',', '.')) === 0) s = x.toExponential(2).replace('.', ',');
+    if (typeof x === 'number' && x && Number(s.replace(',', '.')) === 0) s = calculationNumber(x.toExponential(2).replace('.', ','));
     return esc(s) + (u ? ' <span>' + esc(u) + '</span>' : '');
   }
   function compute() {
