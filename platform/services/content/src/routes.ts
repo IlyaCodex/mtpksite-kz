@@ -201,7 +201,7 @@ const stockInput = z
           url: z.string().default('').describe('Страница товара или раздела; пусто — без ссылки'),
           qty: z.number().int().min(0).nullable().optional(),
           shipping: z.string().nullable().optional().describe('Срок отгрузки'),
-          price: z.number().int().min(0).nullable().optional().describe('Цена, ₽ (нет — «по запросу»)'),
+          price: z.number().int().min(0).nullable().optional().describe('Цена, ₸ (нет — «по запросу»)'),
           priceFrom: z.boolean().optional().describe('«от» перед ценой'),
           priceNote: z.string().max(80).nullable().optional().describe('Пояснение к цене: «с НДС»'),
           note: z.string().nullable().optional().describe('Примечание для себя (на сайт не выводится)'),

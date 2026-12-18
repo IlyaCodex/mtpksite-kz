@@ -219,7 +219,7 @@ export function buildProductSchema(html: string, description: string | null, can
       '@type': 'AggregateOffer',
       lowPrice: String(offer.price),
       ...(offer.maxPrice ? { highPrice: String(offer.maxPrice) } : {}),
-      priceCurrency: 'RUB',
+      priceCurrency: 'KZT',
       offerCount: String(offer.offers),
       availability: 'https://schema.org/InStock',
     };

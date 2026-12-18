@@ -20,7 +20,7 @@ export type StockItem = {
   url: string;
   qty: number | null;
   shipping: string | null;
-  /** цена, ₽: на карточке /nalichie/; нет — «по запросу» */
+  /** цена, ₸: на карточке /nalichie/; нет — «по запросу» */
   price?: number | null;
   /** «от» перед ценой */
   priceFrom?: boolean;
@@ -71,9 +71,9 @@ const emptyItem = (group: string): StockItem => ({
   photos: [],
 });
 
-/** Цена как на сайте: «от 1 250 000 ₽». */
+/** Цена как на сайте: «от 1 250 000 ₸». */
 export const priceText = (item: Pick<StockItem, 'price' | 'priceFrom'>) =>
-  item.price ? `${item.priceFrom ? 'от ' : ''}${item.price.toLocaleString('ru-RU')} ₽` : '';
+  item.price ? `${item.priceFrom ? 'от ' : ''}${item.price.toLocaleString('ru-RU')} ₸` : '';
 
 /** Уникальная метка типа из названия. */
 function uniqueKey(title: string, taken: string[]): string {
@@ -570,7 +570,7 @@ function ItemDialog({
 
         <div className="grid gap-5 md:grid-cols-2">
           <div>
-            <span className="mb-1 block text-sm font-medium text-slate-700">Цена, ₽</span>
+            <span className="mb-1 block text-sm font-medium text-slate-700">Цена, ₸</span>
             <div className="flex items-center gap-3">
               <input
                 className="field"
@@ -578,7 +578,7 @@ function ItemDialog({
                 min={0}
                 step={1}
                 inputMode="numeric"
-                aria-label="Цена, ₽"
+                aria-label="Цена, ₸"
                 value={draft.price ?? ''}
                 placeholder="Например: 1250000"
                 onChange={(e) => set({ price: e.target.value === '' ? null : Math.max(0, Math.round(Number(e.target.value))) })}

@@ -69,7 +69,7 @@ test('товар со склада с ценой: offers — AggregateOffer (н�
   const html = '<section class="phero"><div class="phero__main"><img src="/img/p.webp"></div><h1 class="phero__title">Индукционная печь УИ-0.15Т-160</h1></section>';
   const url = 'https://uralinduktor.kz/products/induktsionnye-plavilnye-pechi/po-stali/ui-0-15t-160/';
   const withPrice = JSON.parse(buildProductSchema(html, null, url, undefined, { price: 1250000, priceFrom: false, offers: 1 })!);
-  assert.deepEqual(withPrice.offers, { '@type': 'AggregateOffer', lowPrice: '1250000', priceCurrency: 'RUB', offerCount: '1', availability: 'https://schema.org/InStock' });
+  assert.deepEqual(withPrice.offers, { '@type': 'AggregateOffer', lowPrice: '1250000', priceCurrency: 'KZT', offerCount: '1', availability: 'https://schema.org/InStock' });
   const range = JSON.parse(buildProductSchema(html, null, url, undefined, { price: 1099000, maxPrice: 1400000, priceFrom: true, offers: 3 })!);
   assert.equal(range.offers.lowPrice, '1099000');
   assert.equal(range.offers.highPrice, '1400000');

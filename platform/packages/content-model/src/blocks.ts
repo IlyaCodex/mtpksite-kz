@@ -401,7 +401,7 @@ export const stockItemView = z.object({
   specs: z.array(z.object({ label: z.string(), value: z.string() })),
   qty: z.number().int().optional(),
   shipping: z.string().optional(),
-  /** цена (HTML): «от 1 250 000 ₽»; нет — «по запросу» */
+  /** цена (HTML): «от 1 250 000 ₸»; нет — «по запросу» */
   price: z.string().optional(),
   /** пояснение к цене (HTML): «с НДС» */
   priceNote: z.string().optional(),
@@ -522,7 +522,7 @@ export const calculatorsBlock = z
       .array(z.enum(['metal', 'melt', 'shot', 'hts', 'induction']).meta({ enumLabels: { metal: 'Калькулятор металла', melt: 'Плавка', shot: 'Расход дроби', hts: 'Смеси ХТС', induction: 'Индукционный нагрев' } }))
       .default(['metal', 'melt', 'shot', 'hts', 'induction'])
       .describe('Калькуляторы и порядок вкладок'),
-    currency: z.string().default('₽').describe('Валюта тарифа и цен'),
+    currency: z.string().default('₸').describe('Валюта тарифа и цен'),
     examples: z
       .object({
         tariff: calcExample('Тариф электроэнергии, за кВт·ч'),

@@ -6,6 +6,7 @@ import { responsiveProps } from '../primitives/images.ts';
 import { enhanceImages, topElements } from '../primitives/images-html.ts';
 import { isMadeInRussia } from '../catalog/rules.ts';
 import { MadeBadge } from './ProductMedia.tsx';
+import { CatalogToolbar, equipmentGroup, homePhoto, htsSection } from './HomeCatalog.tsx';
 
 /** Место обложки в сетке каждого вида (для srcset/sizes — см. PLACES). */
 export const CARD_COVER_PLACE: Record<CatalogCardsBlock['design'], string> = {
@@ -35,9 +36,9 @@ function Cover({ item, place, eager }: { item: CatalogCardItem; place: string; e
 }
 
 /** «Оборудование» на главной: фото (сверху справа — «Сделано в России»), название и кнопка-стрелка. */
-function HomeCard({ item, eager }: { item: CatalogCardItem; eager: readonly string[] }) {
+function HomeCard({ item, eager, group }: { item: CatalogCardItem; eager: readonly string[]; group?: string }) {
   return (
-    <a href={item.href} className="equip-card">
+    <a href={item.href} className="equip-card" data-equipment-group={group}>
       <div className="equip-card__cover">
         <Cover item={item} place={CARD_COVER_PLACE.home} eager={eager} />
         {isMadeInRussia(item.href) && <MadeBadge />}
@@ -116,6 +117,14 @@ export function CatalogCards({ block, ctx }: { block: CatalogCardsBlock; ctx: Re
   if (!items.length) return null;
   const eager = ctx.eagerImages ?? [];
   if (block.design === 'home') {
+    const home = ctx.path === '/' && !ctx.holiday;
+    const hts = home && htsSection(items);
+    const more = block.more && (
+      <a href={block.more.href} className="equip__more">
+        <Inline html={block.more.label} />
+        <span className="equip__more-icon" aria-hidden="true" />
+      </a>
+    );
     return (
       <section className="equip" {...extra(block.attrs, 'section')}>
         <div className="container">
@@ -124,16 +133,22 @@ export function CatalogCards({ block, ctx }: { block: CatalogCardsBlock; ctx: Re
               <Inline as="h2" className="equip__title" html={block.head?.title ?? ''} />
               {block.head?.lead && <Inline as="p" className="equip__lead" html={block.head.lead} />}
             </div>
-            {block.more && (
-              <a href={block.more.href} className="equip__more">
-                <Inline html={block.more.label} />
-                <span className="equip__more-icon" aria-hidden="true" />
-              </a>
-            )}
+            {hts ? (
+              <div className="equip__links">
+                <a className="equip__hts" href={hts}>Линии ХТС
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8"
+                    strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M5 19 19 5M6 5h13v13" />
+                  </svg>
+                </a>
+                {more}
+              </div>
+            ) : more}
           </div>
+          {home && <CatalogToolbar items={items} />}
           <div className="equip__grid">
             {items.map((item, i) => (
-              <HomeCard key={i} item={item} eager={eager} />
+              <HomeCard key={i} item={home ? homePhoto(item) : item} eager={eager} group={home ? equipmentGroup(item) : undefined} />
             ))}
           </div>
           {block.after && <After html={block.after} ctx={ctx} />}

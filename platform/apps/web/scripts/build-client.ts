@@ -74,6 +74,7 @@ const CSS_BUNDLES: Record<string, string[]> = {
     'src/styles/components.css',
     // разделы страниц — один вид на всех страницах (после шаблонов и стилей страниц)
     'src/styles/sections.css',
+    'src/styles/home-premium.css',
     // праздничная обложка главной (раздел «Праздники»)
     'src/styles/holiday.css',
     'src/styles/widgets.css',
@@ -85,10 +86,10 @@ const CSS_BUNDLES: Record<string, string[]> = {
     'src/styles/search.css',
     'src/styles/theme-dark.css',
   ],
-  'foundry-film': ['src/styles/foundry-film.css', 'src/styles/foundry-story.css'],
+  'foundry-film': ['src/styles/foundry-film.css', 'src/styles/foundry-story.css', 'src/styles/home-catalog.css', 'src/styles/home-sections.css'],
 };
 /** Правила самой тёмной темы — как есть: цвета в них уже тёмные, переменные --dk-… им не нужны. */
-const AS_IS = new Set(['src/styles/theme-dark.css', 'src/styles/foundry-film.css', 'src/styles/foundry-story.css']);
+const AS_IS = new Set(['src/styles/theme-dark.css', 'src/styles/foundry-film.css', 'src/styles/foundry-story.css', 'src/styles/home-catalog.css', 'src/styles/home-sections.css']);
 /** Шаблонные стили страниц (на них ссылаются страницы: page.cssTemplates). */
 const TPL_DIR = 'public/css/tpl';
 

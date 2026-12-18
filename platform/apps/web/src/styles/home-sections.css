@@ -1,0 +1,413 @@
+/* Продолжение главной после каталога. Варианты для акций и внутренние страницы
+   остаются на своих стилях. Форму, склад и проекты связывают общие цвета и ритм. */
+main:has(> .hero--motion) {
+  --plant-hint: #53676c;
+  --plant-field-line: #84969a;
+  --plant-focus: #286b40;
+  --plant-radius: 17px;
+  --pm-radius: var(--plant-radius);
+  --pm-shadow: none;
+  --pm-shadow-hover: 0 16px 42px -32px #071c2066;
+  --pm-glow: radial-gradient(80% 120% at 0% 0%, #22506150, transparent 65%);
+}
+html[data-theme="dark"] main:has(> .hero--motion) {
+  --plant-hint: #9fb0b4;
+  --plant-field-line: #63797d;
+  --plant-focus: #9be47c;
+}
+/* Быстрые ссылки и текст на тёмных фрагментах остаются контрастными в обеих темах. */
+main:has(> .hero--motion) :is(.works,.foundry__panel,.care__cta,.stats) {
+  --plant-copy: #f6fafa;
+  --plant-muted: #bdcacc;
+  --plant-primary: #86d669;
+  --plant-on-primary: #102013;
+  --plant-hover: #a4e989;
+  --plant-accent: #91db78;
+  --plant-focus: #abf393;
+  --plant-line: #41575d;
+}
+main:has(> .hero--motion) :is(
+  .equip__title,.leadgen__title,.solve__title,.foundry__title,.stock-show__title,
+  .care__title,.upgrade__title,.works__title,.lease__title,.geomap__title,.bo-info__title
+) {
+  font-size: clamp(32px,3.12vw,48px);
+  letter-spacing: -.036em;
+  font-weight: 660;
+  line-height: 1.1;
+  color: var(--plant-copy);
+  text-wrap: balance;
+}
+main:has(> .hero--motion) :is(
+  .leadgen__title,.solve__title,.foundry__title,.stock-show__title,.care__title,
+  .upgrade__title,.works__title,.lease__title,.bo-panel__title
+) em,
+main:has(> .hero--motion) :is(.foundry-step__num,.geomap__num) {
+  color: var(--plant-accent);
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  font-style: normal;
+}
+main:has(> .hero--motion) :is(
+  .leadgen__eyebrow,.solve__eyebrow,.foundry__eyebrow,.stock-show__eyebrow,.care__eyebrow,
+  .upgrade__eyebrow,.works__eyebrow,.lease__eyebrow,.geomap__eyebrow,.bo-info__eyebrow,.bo-panel__eyebrow
+) {
+  color: var(--plant-muted);
+  font-size: clamp(11px,.85vw,13px);
+  font-weight: 600;
+  line-height: 1.43;
+  letter-spacing: .105em;
+}
+main:has(> .hero--motion) > :not(.hero) [class*="__eyebrow"]::before {
+  background: var(--plant-accent);
+  height: 2px;
+  width: 28px;
+}
+main:has(> .hero--motion) :is(
+  .leadgen__lead,.leadgen-call__copy,.solve__lead,.foundry__lead,.stock-show__lead,.care__lead,
+  .upgrade__lead,.works__lead,.lease__lead,.geomap__lead,.bo-panel__lead
+) { color: var(--plant-muted); line-height: 1.56; }
+main:has(> .hero--motion) > :not(.hero) :is(
+  .btn--primary,.btn--green,.form__submit,.bo-panel .request-jump
+) {
+  --btn-fill: var(--plant-primary);
+  --btn-fill-text: var(--plant-on-primary);
+  --btn-fill-hover: var(--plant-hover);
+  --btn-fill-active: var(--plant-hover);
+  --btn-round: 9px;
+  --btn-shine: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: var(--plant-on-primary);
+  background: var(--plant-primary);
+  border: 1px solid transparent;
+  border-radius: 9px;
+  box-shadow: none;
+  min-height: 48px;
+  padding: 13px 19px;
+  gap: 15px;
+  font-size: 15px;
+  font-weight: 630;
+  letter-spacing: -.012em;
+  line-height: 1.3;
+  text-transform: none;
+  text-wrap: balance;
+  white-space: normal;
+  transition: background-color .2s,color .2s,border-color .2s,transform .25s var(--plant-timing);
+}
+main:has(> .hero--motion) > :not(.hero) :is(
+  .btn--primary,.btn--green,.form__submit,.bo-panel .request-jump
+):is(:hover,:focus-visible):not(:disabled) {
+  background: var(--plant-hover);
+  color: var(--plant-on-primary);
+  box-shadow: none;
+  transform: none;
+}
+main:has(> .hero--motion) > :not(.hero) :is(.btn,.form__submit) .btn__arrow {
+  display: inline-block;
+  transition: transform .25s var(--plant-timing);
+}
+main:has(> .hero--motion) > :not(.hero) :is(.btn,.form__submit):is(:hover,:focus-visible) .btn__arrow { transform: translateX(3px); }
+main:has(> .hero--motion) > :not(.hero) :is(a,button,select,input[type="checkbox"]):focus-visible {
+  outline: 2px solid var(--plant-focus);
+  outline-offset: 3px;
+}
+main:has(> .hero--motion) > :not(.hero) :is(.btn--primary,.btn--green,.form__submit):disabled { cursor: wait; opacity: .68; }
+main:has(> .hero--motion) > :not(.hero) :is(.solve__foot,.upgrade__main,.lease__main) .btn {
+  --btn-fill: var(--plant-soft);
+  --btn-fill-text: var(--plant-accent);
+  --btn-fill-hover: color-mix(in srgb, var(--plant-soft) 90%, var(--plant-accent));
+  --btn-fill-active: var(--btn-fill-hover);
+  border-color: var(--plant-line);
+  color: var(--plant-accent);
+  background: var(--plant-soft);
+}
+main:has(> .hero--motion) :is(.stock-show__tab,.geomap__filter,.works__all) {
+  border-radius: 9px;
+  padding-inline: 17px;
+  font-size: 15px;
+  border-color: var(--plant-line);
+  color: var(--plant-copy);
+  min-height: 46px;
+}
+main:has(> .hero--motion) :is(.stock-show__tab,.geomap__filter):is(.is-active,[aria-selected=true],[aria-pressed=true]) {
+  --btn-fill: var(--plant-soft);
+  --btn-fill-text: var(--plant-accent);
+  color: var(--plant-accent);
+  background: var(--plant-soft);
+  border-color: var(--plant-accent);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+main:has(> .hero--motion) :is(.stock-show__arrow,.works__arrow) {
+  width: 46px;
+  height: 46px;
+  min-width: 46px;
+  min-height: 46px;
+  color: var(--plant-copy);
+  border-color: var(--plant-line);
+  border-radius: 50%;
+  transition: background-color .18s,border-color .2s,color .2s;
+}
+main:has(> .hero--motion) :is(.stock-show__arrow,.works__arrow,.works__all):is(:hover,:focus-visible):not(:disabled) {
+  color: var(--plant-accent);
+  border-color: var(--plant-accent);
+}
+main:has(> .hero--motion) :is(.stock-type__link,.stock-show__more,.work-card__link,.geomap__note a) { color: var(--plant-accent); }
+.showcase-range {
+  position: relative;
+  display: block;
+  align-self: center;
+  width: 74px;
+  padding-bottom: 7px;
+  margin-right: 10px;
+  text-align: center;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.35;
+  color: var(--plant-muted);
+}
+.showcase-range[hidden] { display: none; }
+.showcase-range::before, .showcase-range::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 1px;
+}
+.showcase-range::before { width: 100%; background: var(--plant-line); }
+.showcase-range::after {
+  width: var(--range-width);
+  background: var(--plant-accent);
+  transform: translateX(var(--range-offset));
+}
+@media (prefers-reduced-motion:no-preference) {
+  .showcase-range::after { transition: transform .32s var(--plant-timing); }
+}
+@media (max-width: 480px) {
+  main:has(> .hero--motion) .works__bar { gap: 8px; }
+  main:has(> .hero--motion) .works__subtitle { font-size: 18px; }
+  main:has(> .hero--motion) .works__arrows { gap: 6px; }
+  main:has(> .hero--motion) .works__arrow { width: 44px; height: 44px; min-width: 44px; min-height: 44px; }
+  .showcase-range { font-size: 12px; margin-right: 2px; width: 47px; }
+}
+@media (max-width: 349px) {
+  main:has(> .hero--motion) .works__subtitle { font-size: 16px; }
+  .showcase-range { width: 40px; margin: 0; }
+}
+main:has(> .hero--motion) :is(.stat__num,.geomap__num) { font-variant-numeric: tabular-nums; }
+main:has(> .hero--motion) .stats :is(.stat__label,.stat__icon) { color: var(--plant-accent); }
+main:has(> .hero--motion) .stats .stat__text { color: var(--plant-muted); }
+
+/* Один запрос на странице. Кнопка отправки и выбор режима сохраняют обычный регистр. */
+main:has(> .hero--motion) .leadgen { background: var(--plant-background); }
+main:has(> .hero--motion) .leadgen .form,
+main:has(> .hero--motion) .bo-panel__card {
+  background: var(--plant-panel);
+  border: 1px solid var(--plant-line);
+  border-radius: var(--plant-radius);
+  box-shadow: none;
+}
+main:has(> .hero--motion) .leadgen .form { padding: clamp(22px,2.35vw,40px); }
+main:has(> .hero--motion) .leadgen .form::after,
+main:has(> .hero--motion) .bo-panel__card::after { content: none; }
+main:has(> .hero--motion) .leadgen .form__title {
+  color: var(--plant-copy);
+  font-size: clamp(21px,1.8vw,28px);
+  line-height: 1.2;
+  letter-spacing: -.023em;
+  margin: 0 0 20px;
+}
+main:has(> .hero--motion) .leadgen .request-modes {
+  background: var(--plant-background);
+  border-color: var(--plant-line);
+}
+main:has(> .hero--motion) .leadgen .request-modes button { color: var(--plant-muted); min-height: 44px; }
+main:has(> .hero--motion) .leadgen .request-modes button:hover { color: var(--plant-copy); }
+main:has(> .hero--motion) .leadgen .request-modes button[aria-pressed="true"] {
+  background: var(--plant-soft);
+  color: var(--plant-accent);
+  border-color: var(--plant-accent);
+  box-shadow: none;
+}
+main:has(> .hero--motion) .leadgen :is(.form__label,.form__file) {
+  color: var(--plant-copy);
+  font-size: 14px;
+  font-weight: 550;
+}
+main:has(> .hero--motion) .leadgen :is(.form__input,.form__textarea,.form__file) {
+  background: var(--plant-background);
+  border-radius: 9px;
+  border-color: var(--plant-field-line);
+  min-height: 46px;
+}
+main:has(> .hero--motion) .leadgen :is(.form__input,.form__textarea) {
+  caret-color: var(--plant-accent);
+  color: var(--plant-copy);
+  font-size: 16px;
+  padding: 12px 14px;
+  line-height: 1.45;
+}
+main:has(> .hero--motion) .leadgen :is(.form__input,.form__textarea)::placeholder { color: var(--plant-hint); opacity: 1; }
+main:has(> .hero--motion) .leadgen :is(.form__input,.form__textarea,.form__file):is(:focus,:focus-within) {
+  background: var(--plant-panel);
+  border-color: var(--plant-focus);
+  outline: 2px solid var(--plant-focus);
+  outline-offset: 1px;
+  box-shadow: none;
+}
+main:has(> .hero--motion) .leadgen .form__field:focus-within .form__label { color: var(--plant-accent); }
+main:has(> .hero--motion) .leadgen :is(.form__check,.form__hint) { color: var(--plant-muted); line-height: 1.5; font-size: 13px; background: transparent; }
+main:has(> .hero--motion) .leadgen .form__check input {
+  --border-default: var(--plant-field-line);
+  --btn-fill: #28753c;
+}
+main:has(> .hero--motion) .leadgen #request-call .form__check input:focus-visible { outline-color: var(--plant-focus); }
+main:has(> .hero--motion) .leadgen :is(.form__label span,.form__file:hover,.form__file.is-attached) { color: var(--plant-accent); }
+main:has(> .hero--motion) .leadgen :is(.form__check a,.request-jump) { color: var(--plant-accent); }
+main:has(> .hero--motion) .leadgen .form__check a { text-underline-offset: 3px; }
+main:has(> .hero--motion) > .leadgen .form button.form__submit { width: 100%; font-size: 16px; min-height: 52px; }
+main:has(> .hero--motion) .leadgen__checklist { gap: 17px; margin-top: 32px; }
+main:has(> .hero--motion) .leadgen__checklist-item {
+  background: none;
+  color: var(--plant-copy);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  gap: 15px;
+}
+main:has(> .hero--motion) .leadgen__checklist-item svg {
+  color: var(--plant-accent);
+  background: var(--plant-soft);
+  padding: 7px;
+  width: 31px;
+  height: 31px;
+  flex: 0 0 31px;
+}
+main:has(> .hero--motion) .leadgen-call { border-color: var(--plant-line); }
+main:has(> .hero--motion) .leadgen-call__title { color: var(--plant-copy); }
+
+/* Цвета исходной изометрии turnkey-scheme в обеих темах.
+   Движение вентилятора происходит в локальных координатах его диска. */
+main:has(> .hero--motion) svg.foundry-assembly {
+  --is-grid: #c3d1ca;
+  --is-face: #e2eae5;
+  --is-side: #eef3f0;
+  --is-top: #fff;
+  --is-edge: #5b6b73;
+  --is-steel: #dcefdc;
+  --is-green: #3a9b4f;
+  --is-fin: #9fb3ab;
+  --is-pipe-edge: #5c90a2;
+  --is-pipe: #a9d5e2;
+  display: block;
+  aspect-ratio: 453/375;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: none;
+  pointer-events: none;
+}
+html[data-theme="dark"] main:has(> .hero--motion) svg.foundry-assembly {
+  --is-grid: #34444b;
+  --is-face: #131c20;
+  --is-side: #172126;
+  --is-top: #1d282d;
+  --is-edge: #9fb0b8;
+  --is-steel: #1f3324;
+  --is-green: #6cbb54;
+  --is-fin: #4a5a60;
+  --is-pipe-edge: #2f6475;
+  --is-pipe: #4f93a8;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .foundry-assembly[data-in-view][data-powered] .assembly-rotor {
+    animation: workshop-fan 1.55s linear infinite;
+  }
+  .foundry-assembly[data-in-view][data-powered] .assembly-water {
+    animation: workshop-cooling .94s linear infinite;
+  }
+  .foundry-assembly[data-in-view][data-powered] .assembly-wave {
+    animation: workshop-metal 1.35s ease-out infinite;
+  }
+}
+@keyframes workshop-fan { to { transform: rotate(1turn); } }
+@keyframes workshop-cooling { to { stroke-dashoffset: -30; } }
+@keyframes workshop-metal {
+  from { transform: scale(.4); opacity: .82; }
+  to { transform: scale(1.59); opacity: 0; }
+}
+
+/* Простая геометрия и настоящее фото вместо бликов поверх оборудования. */
+main:has(> .hero--motion) :is(.solve-card,.foundry-step,.care-card,.lease-partner,.stock-type) {
+  background: var(--plant-panel);
+  border-color: var(--plant-line);
+  box-shadow: none;
+  border-radius: var(--plant-radius);
+}
+main:has(> .hero--motion) :is(.solve-card,.foundry-step,.care-card,.lease-partner) {
+  border: 1px solid var(--plant-line);
+}
+main:has(> .hero--motion) :is(.care-card__icon,.foundry-step__icon,.upgrade-point__num,.bo-item__icon) {
+  background: var(--plant-soft);
+  color: var(--plant-accent);
+  border-radius: 10px;
+}
+main:has(> .hero--motion) :is(.solve-card__icon,.solve-card__go,.stock-show__note-icon) { color: var(--plant-accent); }
+main:has(> .hero--motion) :is(.solve-card__num,.solve-card__text,.foundry-step__text,.care-card__text,.upgrade-point__text,.lease__note,.lease__partners-note,.bo-item__meta,.stock-type__note) {
+  color: var(--plant-muted);
+}
+main:has(> .hero--motion) :is(.solve-card__title,.foundry-step__title,.care-card__title,.upgrade-point__title,.bo-item__value,.stock-type__title) {
+  color: var(--plant-copy);
+  font-weight: 630;
+  line-height: 1.27;
+}
+main:has(> .hero--motion) :is(.care__photo,.upgrade__photo,.works-main,.work-card) { border-radius: var(--plant-radius); }
+main:has(> .hero--motion) .works :is(.work-card__meta,.works-main__meta) { color: var(--plant-muted); }
+main:has(> .hero--motion) :is(.solve-card,.work-card,.stock-type,.care-card,.foundry-step):hover {
+  transform: none;
+  box-shadow: none;
+}
+main:has(> .hero--motion) .solve-card::before { content: none; }
+main:has(> .hero--motion) .solve-card:is(:hover,:focus-visible) { border-color: var(--plant-accent); }
+main:has(> .hero--motion) .solve-card:is(:hover,:focus-visible) :is(.solve-card__title,.solve-card__text) { color: var(--plant-copy); }
+main:has(> .hero--motion) .solve-card:is(:hover,:focus-visible) :is(.solve-card__icon,.solve-card__go,.solve-card__num) { color: var(--plant-accent); }
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  main:has(> .hero--motion) .solve-card__go { transition: transform .27s var(--plant-timing); }
+  main:has(> .hero--motion) .solve-card:is(:hover,:focus-visible) .solve-card__go { transform: translate(3px,-3px); }
+  main:has(> .hero--motion) :is(.works-main__photo,.work-card__photo) img { transition: transform .75s var(--plant-timing); }
+  main:has(> .hero--motion) :is(.works-main,.work-card):is(:hover,:focus-within) img { transform: scale(1.04); }
+}
+@media (max-width:720px) {
+  main:has(> .hero--motion) > :is(.leadgen,.solve,.foundry,.stock-show,.care,.upgrade,.works,.lease,.geomap,.best-offer) {
+    padding-block: 46px;
+  }
+  main:has(> .hero--motion) .leadgen__grid { gap: 24px; }
+  main:has(> .hero--motion) .leadgen__checklist { margin-top: 24px; gap: 15px; }
+  main:has(> .hero--motion) .leadgen-call { margin-top: 22px; padding-top: 20px; }
+  main:has(> .hero--motion) .leadgen .form { padding: 20px 15px; }
+  main:has(> .hero--motion) .leadgen .form__textarea { min-height: calc(5lh + 26px); }
+  main:has(> .hero--motion) .leadgen .form__hint { display: block; margin: 7px 0 0; }
+  main:has(> .hero--motion) :is(.stock-show__tab,.geomap__filter,.works__all) { padding-inline: 11px; font-size: 14px; }
+  main:has(> .hero--motion) > :not(.hero) :is(.btn--primary,.btn--green,.form__submit,.bo-panel .request-jump) {
+    gap: 8px;
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+}
+@media (max-width:380px) {
+  main:has(> .hero--motion) :is(.stock-show__tab,.geomap__filter) { padding-inline: 8px; font-size: 13px; }
+  main:has(> .hero--motion) .leadgen .form__textarea { min-height: calc(6lh + 26px); }
+  main:has(> .hero--motion) :is(.leadgen__title,.upgrade__title,.care__title,.solve__title,.works__title,.foundry__title,.stock-show__title,.lease__title,.bo-info__title) {
+    font-size: 28px;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  main:has(> .hero--motion) > :not(.hero) :is(.btn__arrow,.solve-card__go,.work-card__photo img,.works-main__photo img) {
+    transition: none;
+    transform: none !important;
+  }
+}

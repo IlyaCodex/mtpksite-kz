@@ -16,7 +16,7 @@ export interface StockConfigItem {
   specs?: [string, string][] | null;
   image?: string | null;
   title?: string | null;
-  /** цена, ₽ (нет — «по запросу»), «от» перед ней, пояснение («с НДС») */
+  /** цена, ₸ (нет — «по запросу»), «от» перед ней, пояснение («с НДС») */
   price?: number | null;
   priceFrom?: boolean;
   priceNote?: string | null;
@@ -188,7 +188,7 @@ export interface StockItemRow {
   photos: unknown;
   qty: number | null;
   shipping: string | null;
-  /** цена, ₽ (нет — «по запросу»), «от» перед ней, пояснение («с НДС») */
+  /** цена, ₸ (нет — «по запросу»), «от» перед ней, пояснение («с НДС») */
   price?: number | null;
   priceFrom?: boolean;
   priceNote?: string | null;
@@ -217,11 +217,11 @@ export function textHtml(text: string): string {
 }
 const pathOf = (url: string) => (url.trim() ? url.trim().replace(/[?#].*$/, '').replace(/\/?$/, '/') : '');
 
-/** Цена для карточки: разряды через узкий неразрывный пробел, «от» и ₽ — неразрывно; нет цены — undefined. */
+/** Цена для карточки: разряды через узкий неразрывный пробел, «от» и ₸ — неразрывно; нет цены — undefined. */
 export function priceHtml(price: number | null | undefined, from = false): string | undefined {
   if (price == null || !Number.isFinite(price) || price <= 0) return undefined;
   const digits = String(Math.round(price)).replace(/\B(?=(\d{3})+(?!\d))/g, '&#8239;');
-  return `${from ? 'от&nbsp;' : ''}${digits}&nbsp;₽`;
+  return `${from ? 'от&nbsp;' : ''}${digits}&nbsp;₸`;
 }
 
 /** Фото со склада из JSON-поля: [{ src, alt }]. */

@@ -37,6 +37,10 @@ ready(() => {
       throw error;
     });
   }
+  if (document.querySelector('main > .hero--home')) {
+    void import('./reveal').then((m) => m.initReveal());
+    void import('./showcase').then((m) => m.initShowcase());
+  }
   const ducts = document.querySelector<HTMLElement>('.duct-tool');
   if (ducts && !ducts.closest('[data-tool-panel]')) void import('./ducts').then((m) => m.initDucts(ducts));
   const cooling = document.querySelector<HTMLElement>('.cool-tool');
