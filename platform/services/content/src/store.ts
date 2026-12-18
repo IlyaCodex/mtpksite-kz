@@ -275,7 +275,17 @@ export class ContentStore {
       // товары скрытых тумблером разделов в сравнение не попадают
       const { ids: hidden } = await this.hidden();
       const shown = rows.filter((r) => !hidden.has(r.id));
-      const { index, sections, report } = buildCompareIndex(shown.map((r) => ({ path: r.path, body: seoHtml(withCatalog(r, catalog)) })));
+      // Индекс читает по одной странице. Не держим в памяти HTML всего каталога
+      // при обновлении склада и не рендерим общие формы и списки разделов.
+      const pages = shown.map((row) => ({
+        path: row.path,
+        get body() {
+          const blocks = row.blocks as Block[];
+          if (!blocks.some((b) => b.type === 'productHero' || (b.type === 'html' && b.html.includes('class="phero"')))) return '';
+          return seoHtml(withCatalog(row, catalog), { contentOnly: true });
+        },
+      }));
+      const { index, sections, report } = buildCompareIndex(pages);
       this.log.info({ sections: sections.length, scanned: report.scanned }, 'индекс сравнения пересобран');
       return { index, sections };
     });
