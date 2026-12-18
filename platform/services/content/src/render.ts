@@ -87,6 +87,8 @@ export function renderPage(page: Page, styles: Map<string, StyleBlock>, site: st
   );
 
   const blocks = page.blocks as Block[];
+  const hero = blocks.find((b): b is Extract<Block, { type: 'productHero' }> => b.type === 'productHero');
+  const own = hero?.amount ? { price: hero.amount, priceFrom: hero.amountFrom } : undefined;
   const html = seoHtml(page);
   return {
     ...base,
@@ -105,6 +107,7 @@ export function renderPage(page: Page, styles: Map<string, StyleBlock>, site: st
       },
       site,
       offer,
+      own,
     ),
     features: legacyFeatures(blocks),
     searchable: isSearchable(page.path),

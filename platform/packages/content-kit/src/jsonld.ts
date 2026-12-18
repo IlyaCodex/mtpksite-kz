@@ -168,7 +168,12 @@ export function extractProperties(html: string): Record<string, unknown>[] {
  * когда товар есть в «Наличии на складе» с ценой и страница её показывает (карточка .phero): остальная цена
  * проектная, её в разметке нет.
  */
-export function buildProductSchema(html: string, description: string | null, canonicalAbs: string, site = DEFAULT_SITE, offer?: StockOffer): string | null {
+export interface OwnPrice {
+  price: number;
+  priceFrom?: boolean;
+}
+
+export function buildProductSchema(html: string, description: string | null, canonicalAbs: string, site = DEFAULT_SITE, offer?: StockOffer, own?: OwnPrice): string | null {
   const isHero = /<section\s+class="phero"/.test(html);
   const isSpare = /<div\s+class="product-overview"/.test(html);
   const isTr = /<div\s+class="tr-product-overview"/.test(html);
@@ -223,6 +228,11 @@ export function buildProductSchema(html: string, description: string | null, can
       offerCount: String(offer.offers),
       availability: 'https://schema.org/InStock',
     };
+  } else if (own && isHero) {
+    // Собственная цена не подтверждает наличие на складе.
+    schema.offers = own.priceFrom
+      ? { '@type': 'AggregateOffer', lowPrice: String(own.price), priceCurrency: 'KZT', offerCount: '1' }
+      : { '@type': 'Offer', price: String(own.price), priceCurrency: 'KZT', url: canonicalAbs };
   }
   return JSON.stringify(schema);
 }
@@ -329,6 +339,7 @@ export function buildPageJsonLd(
   page: { path: string; title: string; description: string | null; publishedAt?: string | null; modifiedAt?: string | null },
   site = DEFAULT_SITE,
   offer?: StockOffer,
+  own?: OwnPrice,
 ): string[] {
   const slug = page.path.replace(/^\/|\/$/g, '');
   const pageUrlAbs = `${site}/${slug}${slug ? '/' : ''}`;
@@ -338,7 +349,7 @@ export function buildPageJsonLd(
   if (breadcrumb) out.push(breadcrumb);
   const faq = buildFaqSchema(body);
   if (faq) out.push(faq);
-  const product = buildProductSchema(body, page.description, canonicalAbs, site, offer);
+  const product = buildProductSchema(body, page.description, canonicalAbs, site, offer, own);
   if (product) out.push(product);
   const article = buildArticleSchema(body, page.description, canonicalAbs, {
     published: page.publishedAt ?? undefined,

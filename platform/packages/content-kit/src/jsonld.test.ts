@@ -65,7 +65,7 @@ test('крошки пакетов 09.10.2026 (nav.crumbs, nav.uc-breadcrumbs): �
   assert.equal(list.itemListElement[3].item, 'https://uralinduktor.kz/products/zapchasti/tigli/');
 });
 
-test('товар со склада с ценой: offers — AggregateOffer (наименьшая цена, рубли, число позиций, в наличии); без цены — без offers', () => {
+test('товар со склада с ценой: offers — AggregateOffer (наименьшая цена, тенге, число позиций, в наличии); без цены — без offers', () => {
   const html = '<section class="phero"><div class="phero__main"><img src="/img/p.webp"></div><h1 class="phero__title">Индукционная печь УИ-0.15Т-160</h1></section>';
   const url = 'https://uralinduktor.kz/products/induktsionnye-plavilnye-pechi/po-stali/ui-0-15t-160/';
   const withPrice = JSON.parse(buildProductSchema(html, null, url, undefined, { price: 1250000, priceFrom: false, offers: 1 })!);
@@ -74,6 +74,10 @@ test('товар со склада с ценой: offers — AggregateOffer (н�
   assert.equal(range.offers.lowPrice, '1099000');
   assert.equal(range.offers.highPrice, '1400000');
   assert.equal(range.offers.offerCount, '3');
+  const base = JSON.parse(buildProductSchema(html, null, url, undefined, undefined, { price: 25065000 })!);
+  assert.deepEqual(base.offers, { '@type': 'Offer', price: '25065000', priceCurrency: 'KZT', url });
+  const marked = JSON.parse(buildProductSchema(html, null, url, undefined, { price: 9000000, priceFrom: false, offers: 1 }, { price: 25065000 })!);
+  assert.equal(marked.offers.lowPrice, '9000000');
   assert.equal(JSON.parse(buildProductSchema(html, null, url)!).offers, undefined);
   // страница запчасти цену со склада не показывает — и в разметке её нет
   const spare = '<div class="product-overview"><h1>Конденсатор ЭЭВП</h1></div>';
